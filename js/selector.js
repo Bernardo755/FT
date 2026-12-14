@@ -1,0 +1,2 @@
+export function filterFiles(files,{search='',source='all',date='all'}={}){const q=search.trim().toLocaleLowerCase();return files.filter(f=>(!q||f.name.toLocaleLowerCase().includes(q)||f.relativePath.toLocaleLowerCase().includes(q))&&(source==='all'||f.source===source)&&(date==='all'||f.dateKey===date));}
+export function groupByDate(files){const map=new Map();for(const f of files){if(!map.has(f.dateKey))map.set(f.dateKey,[]);map.get(f.dateKey).push(f);}return [...map.entries()].sort((a,b)=>b[0].localeCompare(a[0]));}
