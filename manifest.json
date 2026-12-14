@@ -1,0 +1,9 @@
+{
+  "name": "Organizador de Fotografías",
+  "short_name": "Organizador",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#172b4d",
+  "lang": "es"
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172b4d">
+  <meta name="description" content="Organiza fotografías por fecha y crea archivos ZIP directamente en tu dispositivo.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Organizador de fotografías</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">▧</span><div><strong>Organizador</strong><small>Fotografías y WhatsApp</small></div></div>
+    <span id="secureState" class="status">Comprobando navegador…</span>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div><p class="eyebrow">PROCESAMIENTO LOCAL</p><h1>Tus fotografías,<br><em>en orden.</em></h1><p class="sub">Explora carpetas autorizadas, selecciona por fecha y crea un ZIP sin enviar tus archivos a un servidor.</p></div>
+      <div class="intro-mark">▦</div>
+    </section>
+    <section class="panel source-panel">
+      <div class="section-head"><div><p class="eyebrow">PASO 01</p><h2>Agregar carpetas de origen</h2></div><span id="sourceCount" class="count">0 carpetas</span></div>
+      <p class="muted">Selecciona una carpeta cada vez. Puedes agregar Camera, Pictures, Download y las carpetas multimedia de WhatsApp.</p>
+      <div class="actions wrap-actions">
+        <button id="addFolderBtn" class="btn primary">＋ Seleccionar carpeta</button>
+        <button id="scanBtn" class="btn secondary" disabled>Analizar carpetas</button>
+        <button id="clearSourcesBtn" class="btn ghost" disabled>Limpiar</button>
+      </div>
+      <div id="sourceList" class="source-list empty">Todavía no has agregado carpetas.</div>
+      <div class="notice"><strong>Nota para Android:</strong> usa Chrome actualizado. Si el selector no permite elegir “Almacenamiento interno” completo, agrega DCIM, Pictures y WhatsApp/Media individualmente. No se puede acceder a carpetas privadas de WhatsApp.</div>
+    </section>
+    <section class="panel results-panel">
+      <div class="section-head"><div><p class="eyebrow">PASO 02</p><h2>Catálogo por fecha</h2></div><span id="scanStatus" class="count">Sin analizar</span></div>
+      <div class="stats">
+        <div><strong id="totalFiles">0</strong><span>Archivos encontrados</span></div>
+        <div><strong id="selectedFiles">0</strong><span>Seleccionados</span></div>
+        <div><strong id="totalSize">0 MB</strong><span>Tamaño original</span></div>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Buscar por nombre…" aria-label="Buscar por nombre">
+        <select id="sourceFilter" aria-label="Filtrar por origen"><option value="all">Todos los orígenes</option></select>
+        <select id="dateFilter" aria-label="Filtrar por fecha"><option value="all">Todas las fechas</option></select>
+      </div>
+      <div class="selection-actions">
+        <button id="selectAllBtn" class="text-btn" disabled>Seleccionar todo</button>
+        <button id="deselectAllBtn" class="text-btn" disabled>Quitar todo</button>
+        <button id="invertBtn" class="text-btn" disabled>Invertir selección</button>
+      </div>
+      <div id="dayList" class="day-list"><div class="empty-state">Agrega carpetas y pulsa “Analizar carpetas” para comenzar.</div></div>
+      <div class="load-more-row"><button id="loadMoreBtn" class="btn secondary" hidden>Mostrar más</button></div>
+    </section>
+    <section class="panel export-panel">
+      <div class="section-head"><div><p class="eyebrow">PASO 03</p><h2>Crear respaldo ZIP</h2></div><span class="zip-icon">ZIP</span></div>
+      <div class="field-grid">
+        <label>Nombre del archivo ZIP<input id="zipName" type="text" value="FOTOGRAFIAS_ORDENADAS" maxlength="80"></label>
+        <label>Organización<select id="zipLayout"><option value="date">Año / Mes / Día</option><option value="source-date">Origen / Año / Mes / Día</option></select></label>
+      </div>
+      <p class="muted">El ZIP se escribirá progresivamente en la carpeta que elijas. Las fotos originales no se modifican ni se mueven.</p>
+      <div class="progress-wrap" id="progressWrap" hidden><div class="progress-label"><span id="progressText">Preparando…</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div></div>
+      <button id="exportBtn" class="btn primary full" disabled>Crear ZIP de archivos seleccionados</button>
+      <p id="exportMessage" class="message" role="status"></p>
+    </section>
+    <section class="panel help-panel">
+      <h2>Sobre WhatsApp y la privacidad</h2>
+      <p>La carpeta multimedia de WhatsApp permite localizar imágenes por fecha y carpeta, pero no siempre indica a qué conversación pertenece cada imagen. Para respaldar por chat, exporta desde WhatsApp la conversación con archivos multimedia y usa una futura función de importación de exportaciones.</p>
+      <p>Esta versión no envía archivos a GitHub ni a ningún servidor. GitHub Pages solamente aloja los archivos de la aplicación. El navegador puede solicitar de nuevo el permiso de carpeta cuando sea necesario.</p>
+    </section>
+    <footer>Organizador de Fotografías · Procesamiento local · Sin cuenta ni servidor</footer>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
